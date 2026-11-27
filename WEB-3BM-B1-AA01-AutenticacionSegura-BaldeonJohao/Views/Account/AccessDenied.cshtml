@@ -1,0 +1,31 @@
+@{
+    ViewData["Title"] = "Acceso denegado";
+}
+
+<div class="row justify-content-center py-5">
+    <div class="col-md-7 col-lg-6">
+        <div class="card border-danger shadow-sm">
+            <div class="card-header bg-danger text-white py-3">
+                <h1 class="h4 mb-0">Acceso denegado (403)</h1>
+            </div>
+            <div class="card-body p-4 text-center">
+                <p class="lead mb-2">No tienes permisos suficientes para acceder a este recurso.</p>
+                <p class="text-muted mb-4">
+                    Si consideras que esto es un error, comunícate con el administrador del sistema o inicia sesión con una cuenta autorizada.
+                </p>
+                <div class="d-flex justify-content-center gap-2 flex-wrap">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Ir al inicio</a>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a asp-controller="Profile" asp-action="Index" class="btn btn-outline-secondary">Ir a Mi Perfil</a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Account" asp-action="Login" class="btn btn-outline-secondary">Iniciar sesión</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

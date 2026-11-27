@@ -1,0 +1,19 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<div class="container py-5">
+    <div class="alert alert-danger shadow-sm" role="alert">
+        <h1 class="h4 alert-heading">Ha ocurrido un error</h1>
+        <p class="mb-2">No se pudo procesar tu solicitud en este momento.</p>
+        @if (Model.ShowRequestId)
+        {
+            <p class="mb-0 small">
+                <strong>ID de solicitud:</strong> <code>@Model.RequestId</code>
+            </p>
+        }
+    </div>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Volver al inicio</a>
+</div>
+

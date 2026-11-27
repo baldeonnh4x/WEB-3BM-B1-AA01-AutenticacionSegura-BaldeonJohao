@@ -1,0 +1,31 @@
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm border">
+    <div class="container-fluid py-3">
+        <h1 class="display-6 fw-bold">Sistema de Autenticación Segura</h1>
+        <p class="col-md-8 fs-5 text-muted">
+            Módulo de autenticación, autorización basada en roles y gestión segura de cuentas con ASP.NET Core Identity y SQL Server.
+        </p>
+
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <div class="d-flex gap-2 flex-wrap mt-3">
+                <a asp-controller="Profile" asp-action="Index" class="btn btn-primary">Ir a Mi Perfil</a>
+                @if (User.IsInRole("Administrador"))
+                {
+                    <a asp-controller="Admin" asp-action="Index" class="btn btn-warning">Ir al Panel Administrador</a>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="d-flex gap-2 flex-wrap mt-3">
+                <a asp-controller="Account" asp-action="Login" class="btn btn-primary">Iniciar sesión</a>
+                <a asp-controller="Account" asp-action="Register" class="btn btn-outline-secondary">Crear cuenta</a>
+            </div>
+        }
+    </div>
+</div>
+

@@ -1,0 +1,141 @@
+@model AdminUserListViewModel
+@{
+    ViewData["Title"] = "Administración de usuarios";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-1">Panel de Administración</h1>
+        <p class="text-muted mb-0">Gestión de roles y estado de cuentas del sistema</p>
+    </div>
+    <span class="badge bg-dark fs-6">Total: @Model.Usuarios.Count usuarios</span>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}
+@if (TempData["InfoMessage"] != null)
+{
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+        @TempData["InfoMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Correo electrónico</th>
+                        <th>Rol actual</th>
+                        <th>Estado</th>
+                        <th class="text-end">Cambiar rol</th>
+                        <th class="text-end">Estado de cuenta</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Usuarios.Any())
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-4 text-muted">
+                                No hay usuarios registrados.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var usuario in Model.Usuarios)
+                        {
+                            <tr>
+                                <td>
+                                    <span class="fw-semibold">@usuario.Nombre</span>
+                                    @if (usuario.EsUsuarioActual)
+                                    {
+                                        <span class="badge bg-secondary ms-1">Tú</span>
+                                    }
+                                    @if (usuario.EsUltimoAdmin)
+                                    {
+                                        <span class="badge bg-warning text-dark ms-1">Último Admin</span>
+                                    }
+                                </td>
+                                <td>@usuario.Email</td>
+                                <td>
+                                    @if (usuario.Rol == "Administrador")
+                                    {
+                                        <span class="badge bg-warning text-dark">@usuario.Rol</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-info text-dark">@usuario.Rol</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (usuario.Activo)
+                                    {
+                                        <span class="badge bg-success">Activo</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">Deshabilitado</span>
+                                    }
+                                </td>
+                                <td class="text-end">
+                                    <form asp-controller="Admin" asp-action="CambiarRol" method="post" class="d-inline-flex align-items-center gap-2">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="userId" value="@usuario.Id" />
+                                        <select name="nuevoRol" class="form-select form-select-sm w-auto" aria-label="Seleccionar rol para @usuario.Email">
+                                            @foreach (var rol in Model.RolesDisponibles)
+                                            {
+                                                <option value="@rol" selected="@(rol == usuario.Rol)">@rol</option>
+                                            }
+                                        </select>
+                                        <button type="submit" class="btn btn-sm btn-outline-primary"
+                                                disabled="@(usuario.EsUltimoAdmin)"
+                                                title="@(usuario.EsUltimoAdmin ? "No se puede modificar el rol del último administrador activo" : "Actualizar rol")">
+                                            Guardar rol
+                                        </button>
+                                    </form>
+                                </td>
+                                <td class="text-end">
+                                    <form asp-controller="Admin" asp-action="CambiarEstado" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="userId" value="@usuario.Id" />
+                                        @if (usuario.Activo)
+                                        {
+                                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                    disabled="@(usuario.EsUltimoAdmin)"
+                                                    title="@(usuario.EsUltimoAdmin ? "No se puede deshabilitar al último administrador activo" : "Deshabilitar cuenta")">
+                                                Deshabilitar
+                                            </button>
+                                        }
+                                        else
+                                        {
+                                            <button type="submit" class="btn btn-sm btn-outline-success">
+                                                Habilitar
+                                            </button>
+                                        }
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,62 @@
+@model UserProfileViewModel
+@{
+    ViewData["Title"] = "Mi Perfil";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-7">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+        }
+
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-dark text-white py-3 d-flex justify-content-between align-items-center">
+                <h1 class="h4 mb-0">Mi Perfil</h1>
+                @if (Model.Activo)
+                {
+                    <span class="badge bg-success">Cuenta activa</span>
+                }
+                else
+                {
+                    <span class="badge bg-danger">Cuenta deshabilitada</span>
+                }
+            </div>
+            <div class="card-body p-4">
+                <dl class="row mb-4">
+                    <dt class="col-sm-4 text-muted">Nombre</dt>
+                    <dd class="col-sm-8 fw-semibold">@Model.NombreCompleto</dd>
+
+                    <dt class="col-sm-4 text-muted">Correo electrónico</dt>
+                    <dd class="col-sm-8">@Model.Email</dd>
+
+                    <dt class="col-sm-4 text-muted">Rol asignado</dt>
+                    <dd class="col-sm-8">
+                        <span class="badge bg-primary">@Model.Rol</span>
+                    </dd>
+
+                    <dt class="col-sm-4 text-muted">Correo verificado</dt>
+                    <dd class="col-sm-8">
+                        @(Model.EmailConfirmed ? "Sí" : "No")
+                    </dd>
+                </dl>
+
+                <div class="d-flex gap-2 flex-wrap">
+                    <a asp-controller="Profile" asp-action="ChangePassword" class="btn btn-primary">
+                        Cambiar contraseña
+                    </a>
+                    @if (User.IsInRole("Administrador"))
+                    {
+                        <a asp-controller="Admin" asp-action="Index" class="btn btn-outline-dark">
+                            Ir al Panel Administrador
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
