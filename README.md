@@ -1,11 +1,3 @@
-Para que tu repositorio de GitHub se vea como el de un profesional (y el profe te ponga el 10), he diseñado este **README** estructurado. 
-
-Sobre las credenciales de correo: En el README **NO debes poner tu contraseña real**. Debes dejar los textos de ejemplo (`tu_correo@gmail.com` y `tu_contraseña_de_aplicacion`) para que el profesor (o quien descargue el proyecto) sepa que debe configurar sus propios secretos. Si pones tus datos reales, te expones a que usen tu cuenta.
-
-Copia todo el bloque de abajo y pégalo en tu `README.md` en GitHub:
-
-***
-
 ```markdown
 # 🛡️ AA01 - Módulo Integral de Autenticación y Seguridad
 
