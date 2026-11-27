@@ -1,63 +1,61 @@
-```markdown
-# 🛡️ AA01 - Módulo Integral de Autenticación y Seguridad
+<div align="center">
+  <h1>🛡️ Módulo de Autenticación y Seguridad (AA01)</h1>
+  <p><i>Implementación de identidad segura con ASP.NET Core MVC, Identity y SQL Server</i></p>
+  
+  ![.NET](https://img.shields.io/badge/.NET-10.0-blueviolet?style=for-the-badge&logo=.net)
+  ![C#](https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=c-sharp&logoColor=white)
+  ![SQL Server](https://img.shields.io/badge/SQL_Server-CC2927?style=for-the-badge&logo=microsoft-sql-server&logoColor=white)
+  ![Bootstrap](https://img.shields.io/badge/Bootstrap-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white)
+</div>
 
-Este proyecto es un módulo de identidad desarrollado en **ASP.NET Core MVC** con **SQL Server** y **Entity Framework Core**. Implementa de forma segura el registro, autenticación, recuperación de cuenta vía correo electrónico real, y control de acceso basado en roles (Cliente y Administrador).
+---
 
-## 🛠️ Tecnologías Utilizadas
-*   **Backend:** C# / ASP.NET Core MVC (.NET 10)
-*   **Base de Datos:** SQL Server / Entity Framework Core
-*   **Seguridad:** ASP.NET Core Identity (PasswordHasher, Cookies HttpOnly)
-*   **Correo:** SMTP de Gmail (System.Net.Mail)
-*   **Frontend:** Razor Views, Bootstrap 5, jQuery Validation
+## 📖 Descripción del Proyecto
 
-## 🚀 Guía de Instalación y Ejecución
+Este proyecto es un **módulo integral de autenticación** desarrollado para la actividad autónoma AA01. Implementa las mejores prácticas de seguridad para la gestión de usuarios, manejo de sesiones con cookies seguras, recuperación de cuentas mediante correo real y un sistema de permisos basado en roles (Cliente y Administrador).
 
-Sigue estos pasos para ejecutar el proyecto en un entorno local:
+## ✨ Características Principales
 
-### 1. Preparar la Base de Datos
-1. Abre la solución en **Visual Studio**.
-2. Asegúrate de que la cadena de conexión en `appsettings.json` apunte a tu instancia de SQL Server (`Server=TU_SERVIDOR;Database=AutenticacionSeguraDB...`).
-3. Abre la **Consola del Administrador de paquetes** (Herramientas > Administrador de paquetes NuGet > Consola) y ejecuta:
+| Característica | Implementación |
+| :--- | :--- |
+| 🔐 **Hash de Contraseñas** | PBKDF2 con sal mediante `PasswordHasher` de Identity. |
+| 🚫 **Bloqueo de Cuentas** | Máximo 5 intentos fallidos y bloqueo temporal de 5 min. |
+| 📧 **Correo Real (SMTP)** | Recuperación de contraseña con tokens de expiración vía Gmail. |
+| 🍪 **Cookies Seguras** | Configuradas con `HttpOnly`, `SameSite` y vigencia controlada. |
+| 🛡️ **Protección CSRF** | Uso obligatorio de `@Html.AntiForgeryToken()` en cada formulario. |
+| 👑 **Control de Roles** | Rutas protegidas con `[Authorize(Roles = "Administrador")]`. |
+| ⚖️ **Regla de Negocio** | Evita que se deshabilite o degrade al último administrador activo. |
+
+---
+
+## 🚀 Guía de Instalación Rápida
+
+Sigue estos pasos para clonar y ejecutar el proyecto en tu máquina local:
+
+### 1️⃣ Preparar la Base de Datos
+1. Abre el proyecto en **Visual Studio**.
+2. Verifica tu cadena de conexión en `appsettings.json`.
+3. Abre la **Consola del Administrador de paquetes** y ejecuta:
    ```powershell
    Update-Database
-   ```
-   *(Esto creará la base de datos y las tablas necesarias usando las migraciones).*
+2️⃣ Configurar el Correo (SMTP)
+Por seguridad, las credenciales están fuera del repositorio (User Secrets).
 
-### 2. Configurar el Servicio de Correo (Obligatorio)
-Por políticas de seguridad, **las credenciales de correo no se suben al repositorio**. Debes configurarlas usando User Secrets. Abre una terminal en la carpeta del proyecto y ejecuta:
-```powershell
+Ejecuta en la consola de tu proyecto:
+
+powershell
 dotnet user-secrets set "EmailSettings:SmtpUser" "tu_correo@gmail.com"
-dotnet user-secrets set "EmailSettings:SmtpPass" "tu_contraseña_de_aplicacion_de_gmail"
+dotnet user-secrets set "EmailSettings:SmtpPass" "tu_contraseña_de_aplicacion"
 dotnet user-secrets set "EmailSettings:SenderEmail" "tu_correo@gmail.com"
-```
-*(Nota: Para Gmail, debes generar una "Contraseña de aplicación" de 16 letras en la configuración de seguridad de tu cuenta, no usar tu contraseña normal).*
+💡 Nota: Para Gmail, debes generar una "Contraseña de Aplicación" de 16 caracteres desde la configuración de seguridad de tu cuenta.
 
-### 3. Ejecutar la Aplicación
-*   Presiona **F5** en Visual Studio.
-*   La aplicación se abrirá en `http://localhost:5123` y te redirigirá automáticamente a la pantalla de Login.
+3️⃣ Ejecutar la Aplicación
+Presiona F5 en Visual Studio. Se abrirá automáticamente en http://localhost:5123 redirigiendo al Login.
 
-## 👥 Usuarios de Prueba (Seeding)
-El sistema cuenta con una inicialización controlada que crea automáticamente los roles base y un usuario administrador al arrancar por primera vez.
+👥 Usuarios de Prueba (Seeding)
+El sistema crea automáticamente los roles y el administrador inicial al ejecutarse por primera vez:
 
-| Rol | Correo Electrónico | Contraseña |
-| :--- | :--- | :--- |
-| **Administrador** | `admin@mantenimientoautomotriz.com` | `Admin123!` |
-| **Cliente** | *(Regístrate desde la interfaz web)* | *(Crea tu propia contraseña segura)* |
-
-## 🔒 Características de Seguridad Implementadas
-*   **Hash de Contraseñas:** Uso de `PasswordHasher` de Identity (PBKDF2 con sal).
-*   **Bloqueo de Cuentas:** Máximo 5 intentos fallidos, bloqueo temporal de 5 minutos.
-*   **Protección CSRF:** Uso de `@Html.AntiForgeryToken()` en formularios POST.
-*   **Cookies Seguras:** Configuradas con `HttpOnly`, `SameSite=Lax` y política de expiración.
-*   **Roles y Permisos:** Protección de rutas con `[Authorize]` y `[Authorize(Roles = "Administrador")]`.
-*   **Validación de Último Admin:** El sistema impide que se deshabilite o degrade al único administrador activo.
-*   **Correo Real:** Recuperación de cuenta mediante envío de enlace con token firmado y expiración.
-```
-
-***
-
-### ⚠️ Sobre las credenciales en el README:
-*   El correo y contraseña que ves en la tabla (`admin@mantenimientoautomotriz.com` / `Admin123!`) **son los de tu sistema**, no los de tu correo personal. Estos sí déjalos, ya que el profe necesita entrar a probar tu app.
-*   **Ojo:** Revisa en tu archivo `Data/SeedData.cs` si el correo que pusiste fue `admin@mantenimientoautomotriz.com` o `admin@taller.com`. Pon el que realmente esté en tu código para que el profe pueda entrar.
-
-Con este README, el repositorio se verá impecable, seguro y profesional. ¡Pégalo en GitHub y dale Commit! 🚀
+Rol	Correo Electrónico	Contraseña
+👑 Administrador	admin@mantenimientoautomotriz.com	Admin123!
+👤 Cliente	(Usa la pantalla de Registro)	(Crea tu propia contraseña)
+<div align="center"> <p><i>Desarrollado como parte del curso de Programación Web I</i></p> </div> ```
